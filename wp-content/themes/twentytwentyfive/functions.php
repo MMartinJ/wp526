@@ -20,9 +20,39 @@ if ( ! function_exists( 'twentytwentyfive_post_format_setup' ) ) :
 	 */
 	function twentytwentyfive_post_format_setup() {
 		add_theme_support( 'post-formats', array( 'aside', 'audio', 'chat', 'gallery', 'image', 'link', 'quote', 'status', 'video' ) );
+		add_theme_support('post-thumbnails','menus');
 	}
 endif;
+
 add_action( 'after_setup_theme', 'twentytwentyfive_post_format_setup' );
+
+function registrar_els_meus_menus(){
+	register_nav_menus([
+		'menu-principal' => 'Menu Principal (capçalera)',
+		'menu-legal' => 'Menu Legal (peu de pàgina)',
+	]);
+}
+
+add_action('init','registrar_els_meus_menus');
+
+function shortcode_any_actual(){
+	return date("Y");
+}
+add_shortcode("any_actual","shortcode_any_actual");
+
+function afegir_missatge_admin(){
+	echo "<h1>Benvingut/da al panell d'administració</h1>";
+}
+
+add_action("admin_notices","afegir_missatge_admin");
+
+
+function modificar_longitud_extracte($longitud){
+	return 25;
+}
+
+add_filter("excerpt_length","modificar_longitud_extracte");
+
 
 // Enqueues editor-style.css in the editors.
 if ( ! function_exists( 'twentytwentyfive_editor_style' ) ) :
